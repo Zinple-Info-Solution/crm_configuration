@@ -247,3 +247,14 @@ app_license = "mit"
 # List of apps whose translatable strings should be excluded from this app's translations.
 # ignore_translatable_strings_from = []
 
+
+# Meta Lead Ads -> ERPNext Lead sync
+# ----------------------------------
+after_install = "crm_configuration.meta_leads.setup.after_install"
+after_migrate = "crm_configuration.meta_leads.setup.after_migrate"
+
+scheduler_events = {
+	"cron": {
+		"*/5 * * * *": ["crm_configuration.meta_leads.sync.sync_leads"],
+	},
+}

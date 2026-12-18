@@ -1,0 +1,128 @@
+{
+ "actions": [],
+ "creation": "2026-12-18 10:00:00.000000",
+ "doctype": "DocType",
+ "engine": "InnoDB",
+ "field_order": [
+  "enabled",
+  "api_url",
+  "api_key",
+  "batch_limit",
+  "column_break_main",
+  "lead_source",
+  "lead_owner",
+  "skip_test_leads",
+  "section_sync_status",
+  "last_cursor",
+  "column_break_status",
+  "last_synced_on",
+  "last_sync_status"
+ ],
+ "fields": [
+  {
+   "default": "0",
+   "description": "When enabled, new leads are pulled every 5 minutes in the background.",
+   "fieldname": "enabled",
+   "fieldtype": "Check",
+   "label": "Enabled"
+  },
+  {
+   "default": "https://script.google.com/macros/s/AKfycbwm6LBayo98-CE_Yq3H08hpwHlDN8_jpX7ziWAu8N0rLIyhQSI27i2LtSQd5U1MPYGiOQ/exec",
+   "fieldname": "api_url",
+   "fieldtype": "Data",
+   "label": "API URL",
+   "mandatory_depends_on": "eval:doc.enabled"
+  },
+  {
+   "fieldname": "api_key",
+   "fieldtype": "Password",
+   "label": "API Key",
+   "length": 200,
+   "mandatory_depends_on": "eval:doc.enabled"
+  },
+  {
+   "default": "100",
+   "description": "Leads per request (maximum 500).",
+   "fieldname": "batch_limit",
+   "fieldtype": "Int",
+   "label": "Batch Limit"
+  },
+  {
+   "fieldname": "column_break_main",
+   "fieldtype": "Column Break"
+  },
+  {
+   "default": "Meta Ads",
+   "fieldname": "lead_source",
+   "fieldtype": "Link",
+   "label": "Lead Source",
+   "options": "Lead Source"
+  },
+  {
+   "fieldname": "lead_owner",
+   "fieldtype": "Link",
+   "label": "Default Lead Owner",
+   "options": "User"
+  },
+  {
+   "default": "1",
+   "description": "Skip the dummy leads Meta creates with its Lead Ads testing tool.",
+   "fieldname": "skip_test_leads",
+   "fieldtype": "Check",
+   "label": "Skip Meta Test Leads"
+  },
+  {
+   "fieldname": "section_sync_status",
+   "fieldtype": "Section Break",
+   "label": "Sync Status"
+  },
+  {
+   "default": "1",
+   "description": "Sheet row of the last lead received. Set back to 1 to re-read every lead (duplicates are skipped).",
+   "fieldname": "last_cursor",
+   "fieldtype": "Int",
+   "label": "Last Cursor"
+  },
+  {
+   "fieldname": "column_break_status",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "last_synced_on",
+   "fieldtype": "Datetime",
+   "label": "Last Synced On",
+   "read_only": 1
+  },
+  {
+   "fieldname": "last_sync_status",
+   "fieldtype": "Small Text",
+   "label": "Last Sync Status",
+   "read_only": 1
+  }
+ ],
+ "issingle": 1,
+ "links": [],
+ "modified": "2026-12-18 10:00:00.000000",
+ "modified_by": "Administrator",
+ "module": "Crm Configuration",
+ "name": "Meta Lead Settings",
+ "owner": "Administrator",
+ "permissions": [
+  {
+   "create": 1,
+   "read": 1,
+   "role": "System Manager",
+   "write": 1
+  },
+  {
+   "create": 1,
+   "read": 1,
+   "role": "Sales Manager",
+   "write": 1
+  }
+ ],
+ "sort_field": "modified",
+ "sort_order": "DESC",
+ "states": [],
+ "track_changes": 1
+}
