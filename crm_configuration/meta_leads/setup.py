@@ -13,11 +13,19 @@ def after_migrate():
 def setup():
 	create_lead_source()
 	create_custom_fields(get_lead_custom_fields(), update=True)
+	set_default_lead_source()
 
 
 def create_lead_source():
 	if not frappe.db.exists("Lead Source", "Meta Ads"):
 		frappe.get_doc({"doctype": "Lead Source", "source_name": "Meta Ads"}).insert(ignore_permissions=True)
+
+
+def set_default_lead_source():
+	# Done here, not as a field default: Frappe saves Single doctypes during install,
+	# before the "Meta Ads" Lead Source exists, and a link default would fail validation.
+	if not frappe.db.get_single_value("Meta Lead Settings", "lead_source"):
+		frappe.db.set_single_value("Meta Lead Settings", "lead_source", "Meta Ads")
 
 
 def get_lead_custom_fields():

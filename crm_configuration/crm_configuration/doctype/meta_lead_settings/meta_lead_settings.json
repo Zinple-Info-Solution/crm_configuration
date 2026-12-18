@@ -52,7 +52,7 @@
    "fieldtype": "Column Break"
   },
   {
-   "default": "Meta Ads",
+   "description": "Set to \"Meta Ads\" automatically on install.",
    "fieldname": "lead_source",
    "fieldtype": "Link",
    "label": "Lead Source",
